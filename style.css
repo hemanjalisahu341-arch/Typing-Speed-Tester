@@ -1,7 +1,7 @@
 
-/* ==================================
-   1. GENERAL PAGE STYLING
-================================== */
+/* ==============================
+   GLOBAL RESET
+================================ */
 
 * {
     margin: 0;
@@ -9,28 +9,34 @@
     box-sizing: border-box;
 }
 
+/* ==============================
+   MAIN PAGE
+================================ */
+
 body {
     font-family: Arial, sans-serif;
     background: #111827;
     color: #f9fafb;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    padding: 20px;
+    justify-content: center;
+    padding: 30px 20px;
 }
 
-/* ==================================
-   2. MAIN CONTAINER
-================================== */
+/* ==============================
+   TYPING SPEED TESTER
+================================ */
 
 .container {
     width: 100%;
     max-width: 750px;
+    margin: 0 auto;
     background: #1f2937;
     padding: 30px;
     border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
 h1 {
@@ -39,9 +45,9 @@ h1 {
     color: #60a5fa;
 }
 
-/* ==================================
-   3. STATISTICS SECTION
-================================== */
+/* ==============================
+   STATISTICS
+================================ */
 
 .stats {
     display: grid;
@@ -69,9 +75,9 @@ h1 {
     color: #60a5fa;
 }
 
-/* ==================================
-   4. SAMPLE TEXT SECTION
-================================== */
+/* ==============================
+   SAMPLE TEXT
+================================ */
 
 #sampleText {
     background: #111827;
@@ -81,8 +87,6 @@ h1 {
     margin-bottom: 20px;
     font-size: 16px;
 }
-
-/* Character highlighting */
 
 .correct {
     color: #4ade80;
@@ -97,9 +101,9 @@ h1 {
     color: #9ca3af;
 }
 
-/* ==================================
-   5. TYPING AREA
-================================== */
+/* ==============================
+   TEXTAREA
+================================ */
 
 textarea {
     width: 100%;
@@ -119,9 +123,9 @@ textarea:focus {
     border-color: #60a5fa;
 }
 
-/* ==================================
-   6. BUTTONS
-================================== */
+/* ==============================
+   BUTTONS
+================================ */
 
 button {
     padding: 12px 24px;
@@ -133,21 +137,23 @@ button {
     font-weight: bold;
     cursor: pointer;
     margin-right: 10px;
-    transition: background 0.2s;
+    transition: 0.3s ease;
 }
 
 button:hover {
     background: #1d4ed8;
+    transform: translateY(-2px);
 }
 
 button:disabled {
     background: #4b5563;
     cursor: not-allowed;
+    transform: none;
 }
 
-/* ==================================
-   7. RESULT SECTION
-================================== */
+/* ==============================
+   RESULT
+================================ */
 
 #result {
     margin-top: 20px;
@@ -158,12 +164,118 @@ button:disabled {
     line-height: 1.6;
 }
 
-/* ==================================
-   8. MOBILE RESPONSIVENESS
-================================== */
+/* ==============================
+   PROJECT TEAM
+================================ */
+
+.team-section {
+    width: 100%;
+    max-width: 750px;
+    margin: 50px auto 0;
+    padding: 30px;
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.team-section h2 {
+    text-align: center;
+    color: #60a5fa;
+    font-size: 23px;
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.team-member {
+    background: #111827;
+    padding: 22px 12px;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.team-member:hover {
+    border-color: #60a5fa;
+    transform: translateY(-3px);
+}
+
+.team-member h3 {
+    color: #f9fafb;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 12px;
+}
+
+.team-member p {
+    display: inline-block;
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.12);
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ==============================
+   QR CODE SECTION
+================================ */
+
+.qr-section {
+    margin-top: 35px;
+    padding: 28px 20px;
+    text-align: center;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 14px;
+}
+
+.qr-section h2 {
+    color: #60a5fa;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.qr-section img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    padding: 8px;
+    margin: 20px auto;
+    background: white;
+    border: 2px solid #60a5fa;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+.qr-section p {
+    color: #9ca3af;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
 
 @media (max-width: 550px) {
-    .container {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .container,
+    .team-section {
         padding: 20px;
     }
 
@@ -171,7 +283,20 @@ button:disabled {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
     h1 {
         font-size: 24px;
+    }
+
+    .qr-section img {
+        width: 140px;
+        height: 140px;
+    }
+
+    button {
+        margin-bottom: 10px;
     }
 }

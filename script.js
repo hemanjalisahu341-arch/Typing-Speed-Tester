@@ -92,7 +92,7 @@ function resetTest() {
 
     inputArea.value = "";
     //Restore original character colours
-    updatedHightlight();
+    updateHighlight();
 
     inputArea.disabled = true;
 

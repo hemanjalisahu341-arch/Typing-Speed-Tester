@@ -1,0 +1,177 @@
+
+/* ==================================
+   1. GENERAL PAGE STYLING
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #f9fafb;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ==================================
+   2. MAIN CONTAINER
+================================== */
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    background: #1f2937;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #60a5fa;
+}
+
+/* ==================================
+   3. STATISTICS SECTION
+================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-box {
+    background: #374151;
+    padding: 15px 8px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-box h3 {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.stat-box p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+/* ==================================
+   4. SAMPLE TEXT SECTION
+================================== */
+
+#sampleText {
+    background: #111827;
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* Character highlighting */
+
+.correct {
+    color: #4ade80;
+}
+
+.incorrect {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.15);
+}
+
+.pending {
+    color: #9ca3af;
+}
+
+/* ==================================
+   5. TYPING AREA
+================================== */
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    border: 2px solid #4b5563;
+    border-radius: 10px;
+    background: #111827;
+    color: white;
+    font-size: 16px;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+textarea:focus {
+    border-color: #60a5fa;
+}
+
+/* ==================================
+   6. BUTTONS
+================================== */
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    background: #4b5563;
+    cursor: not-allowed;
+}
+
+/* ==================================
+   7. RESULT SECTION
+================================== */
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #374151;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* ==================================
+   8. MOBILE RESPONSIVENESS
+================================== */
+
+@media (max-width: 550px) {
+    .container {
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
